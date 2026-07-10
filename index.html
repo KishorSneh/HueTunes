@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1e24">
+  <title>HueTunes — Music by Color</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-animation__orb bg-animation__orb--1"></div>
+    <div class="bg-animation__orb bg-animation__orb--2"></div>
+    <div class="bg-animation__orb bg-animation__orb--3"></div>
+  </div>
+
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__logo" aria-hidden="true">◉</span>
+        <div>
+          <h1 class="header__title">HueTunes</h1>
+          <p class="header__subtitle">Discover music through color psychology</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="picker-section" aria-label="Color picker">
+        <div class="picker-section__wheel-wrap">
+          <canvas
+            id="color-wheel"
+            class="color-wheel"
+            role="slider"
+            aria-label="Color hue selector"
+            aria-valuemin="0"
+            aria-valuemax="360"
+            aria-valuenow="0"
+            tabindex="0"
+          ></canvas>
+          <div class="color-wheel__center" id="color-preview" aria-hidden="true">
+            <span class="color-wheel__swatch" id="color-swatch"></span>
+          </div>
+          <div class="color-wheel__pulse" id="wheel-pulse" aria-hidden="true"></div>
+        </div>
+
+        <div class="picker-section__meta">
+          <p class="picker-section__mood" id="color-mood">Spin the wheel to begin</p>
+          <p class="picker-section__name" id="color-name">Select a hue</p>
+        </div>
+
+        <button type="button" id="wheel-search-btn" class="btn btn--primary">
+          <span class="btn__icon" aria-hidden="true">♪</span>
+          Discover Music
+        </button>
+      </section>
+
+      <section
+        id="featured-card"
+        class="song-card song-card--hidden"
+        aria-label="Featured song"
+        aria-live="polite"
+      >
+        <div class="song-card__artwork-wrap">
+          <img id="featured-artwork" class="song-card__artwork" src="" alt="" loading="lazy">
+          <div class="song-card__artwork-glow" aria-hidden="true"></div>
+        </div>
+        <div class="song-card__body">
+          <p class="song-card__label">Now Playing</p>
+          <h2 id="featured-title" class="song-card__title"></h2>
+          <p id="featured-artist" class="song-card__artist"></p>
+          <div class="waveform" id="waveform" aria-hidden="true">
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+            <span class="waveform__bar"></span>
+          </div>
+          <a id="featured-link" class="song-card__link" href="#" target="_blank" rel="noopener noreferrer">
+            Open in iTunes
+          </a>
+        </div>
+      </section>
+
+      <form id="search-form" class="search-form glass" role="search">
+        <label for="color-input" class="search-form__label">Or search by color name</label>
+        <div class="search-form__controls">
+          <input
+            type="text"
+            id="color-input"
+            class="search-form__input"
+            placeholder="Crimson, Indigo, Sage…"
+            autocomplete="off"
+          >
+          <button type="submit" id="search-btn" class="btn btn--secondary">Search</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" aria-live="polite" aria-atomic="true"></div>
+
+      <section id="results-grid" class="results-grid" aria-label="Song results"></section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
