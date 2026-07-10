@@ -45,23 +45,6 @@ Then visit `http://localhost:3000` (or the port shown in your terminal).
 4. Browse the results grid — tap any card to feature it in the **Now Playing** card.
 5. Tap **Open in iTunes** on the featured card to listen on Apple Music / iTunes.
 
-## Color Psychology Mapping
-
-| Hue range | Color name | Mood | iTunes search term |
-|-----------|------------|------|-------------------|
-| 0°–15° | Crimson | Passionate & intense | Red |
-| 16°–35° | Tangerine | Energetic & warm | Orange |
-| 36°–55° | Amber | Radiant & optimistic | Gold |
-| 56°–75° | Sunshine | Joyful & bright | Yellow |
-| 76°–150° | Emerald | Natural & grounded | Green |
-| 151°–190° | Teal | Balanced & soothing | Teal |
-| 191°–220° | Azure | Calm & reflective | Blue |
-| 221°–260° | Indigo | Deep & contemplative | Indigo |
-| 261°–290° | Violet | Mystical & creative | Purple Rain |
-| 291°–320° | Rose | Romantic & tender | Pink |
-| 321°–360° | Crimson | Passionate & intense | Red |
-
-Named colors like `sage`, `violet`, and `crimson` are also recognized in the text search field.
 
 ## Project Structure
 
